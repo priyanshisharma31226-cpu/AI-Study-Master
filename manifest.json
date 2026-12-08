@@ -1,0 +1,9 @@
+{
+  "name": "AI Study Master",
+  "short_name": "Study Master",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f5ff",
+  "theme_color": "#4936c8",
+  "description": "Study helper for classes 5 to 10"
+}
