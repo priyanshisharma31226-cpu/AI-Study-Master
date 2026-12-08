@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4936c8">
+<meta name="description" content="AI Study Master for classes 5 to 10">
+<link rel="manifest" href="manifest.json">
+<title>AI Study Master</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ff;color:#202044;font-family:system-ui,Arial,sans-serif}
+header{background:linear-gradient(135deg,#4936c8,#8166ef);color:white;padding:23px 18px 28px;border-radius:0 0 25px 25px}
+.brand{display:flex;gap:12px;align-items:center}.logo{font-size:28px;background:#ffffff25;border-radius:15px;padding:10px}
+h1{font-size:23px;margin:0}header p{font-size:13px;margin:5px 0 0;opacity:.9}
+main{max-width:700px;margin:auto;padding:16px}.card{background:white;border:1px solid #e7e6f4;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 5px 20px #27205c08}
+.heading{font-weight:800;margin:0 0 13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:12px;font-weight:700;color:#6d6d86;margin-bottom:6px}
+select,textarea{width:100%;padding:12px;border:1px solid #dedcef;border-radius:12px;background:white;color:#202044;font:inherit}
+textarea{min-height:130px;resize:vertical}.hint{font-size:12px;color:#77758e;line-height:1.5}
+.upload{display:block;text-align:center;border:1.5px dashed #b9b1ec;background:#f9f8ff;padding:17px;border-radius:14px;cursor:pointer}
+.upload input{display:none}.upload b{display:block;color:#4936c8;margin:5px}
+#preview{display:none;max-width:100%;max-height:220px;border-radius:12px;margin:12px auto 0}
+button{width:100%;border:0;border-radius:14px;background:#4936c8;color:white;font-size:16px;font-weight:750;padding:15px}
+#result{display:none;white-space:pre-wrap;line-height:1.65}.notice{background:#fff8e8;border:1px solid #f5dfaa;color:#72551a;padding:12px;border-radius:12px;font-size:12px;line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:7px}.tag{background:#f0edff;color:#4936c8;border-radius:30px;padding:7px 10px;font-size:12px;font-weight:650}
+footer{text-align:center;color:#77758e;font-size:11px;padding:10px 0 24px}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">📚</div><div><h1>AI Study Master</h1><p>पढ़ाई अब आसान • Learn step by step</p></div></div></header>
+<main>
+<section class="card">
+<p class="heading">🎓 अपनी पढ़ाई चुनें</p>
+<div class="grid">
+<div><label for="class">कक्षा / Class</label><select id="class"><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div>
+<div><label for="board">Board</label><select id="board"><option>WBBSE</option><option>CBSE</option><option>ICSE / CISCE</option><option>Other State Board</option><option>Other</option></select></div>
+<div><label for="subject">Subject / विषय</label><select id="subject"><option>Mathematics</option><option>Science</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>English</option><option>History</option><option>Geography</option><option>Other</option></select></div>
+<div><label for="language">उत्तर की भाषा</label><select id="language"><option value="Hindi">हिंदी</option><option value="Bengali">বাংলা</option><option value="English">English</option></select></div>
+</div></section>
+<section class="card"><p class="heading">✍️ अपना सवाल लिखें</p><textarea id="question" placeholder="यहाँ अपना सवाल लिखें या पेस्ट करें..."></textarea><p class="hint">गणित, विज्ञान और दूसरे विषयों के सवाल पूछें। पूरा सवाल लिखें।</p></section>
+<section class="card"><p class="heading">📷 सवाल की फोटो अपलोड करें</p>
+<label class="upload" for="photo"><span style="font-size:27px">📸</span><b>फोटो चुनने के लिए यहाँ टैप करें</b><span class="hint">अपने मोबाइल से प्रश्न की साफ फोटो चुनें</span><input id="photo" type="file" accept="image/*" capture="environment"></label>
+<img id="preview" alt="Question photo preview"></section>
+<section class="card"><p class="heading">💡 आपको क्या मिलेगा?</p><div class="tags"><span class="tag">Step-by-step solution</span><span class="tag">आसान भाषा</span><span class="tag">Formula और कारण</span><span class="tag">Exam preparation</span></div></section>
+<button id="solve">✨ सवाल का हल समझाएँ</button>
+<section class="card" id="result" style="margin-top:14px"><p class="heading">📖 आपका सवाल</p><div id="answer"></div></section>
+<div class="notice" style="margin-top:14px"><b>महत्वपूर्ण:</b> यह पहला वेबसाइट इंटरफेस है। असली AI उत्तर और फोटो से सवाल पढ़ने के लिए सुरक्षित AI सर्वर/API जोड़ना बाकी है। API key को इस HTML फाइल में कभी न डालें।</div>
+<footer>AI Study Master • Classes 5–10</footer>
+</main>
+<script>
+const photo=document.getElementById('photo'),preview=document.getElementById('preview');
+photo.addEventListener('change',()=>{const f=photo.files[0];if(!f)return;preview.src=URL.createObjectURL(f);preview.style.display='block'});
+document.getElementById('solve').addEventListener('click',()=>{
+ const q=document.getElementById('question').value.trim(),f=photo.files[0];
+ if(!q&&!f){alert('कृपया सवाल लिखें या उसकी फोटो चुनें।');return}
+ document.getElementById('result').style.display='block';
+ document.getElementById('answer').textContent='कक्षा: '+document.getElementById('class').value+'\nबोर्ड: '+document.getElementById('board').value+'\nविषय: '+document.getElementById('subject').value+'\nभाषा: '+document.getElementById('language').value+'\n\nआपका सवाल दर्ज हो गया है। असली AI step-by-step समाधान चालू करने के लिए सुरक्षित AI सर्वर/API कनेक्ट करना अगला काम है। अभी यह संस्करण AI उत्तर उत्पन्न नहीं करता।';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+});
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}))}
+</script>
+</body></html>
